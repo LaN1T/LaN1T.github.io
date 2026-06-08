@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fullstack разработчик. Строю продукты от идеи до продакшена: Python, Go, React, Flutter." />
+  <title>Евгений Смигунов — Fullstack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --bg-elevated: #131318;
+      --bg-card: #18181f;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --text: #f0f0f0;
+      --text-secondary: #8a8a93;
+      --text-muted: #5a5a64;
+      --accent: #e8e0d0;
+      --accent-dim: rgba(232,224,208,0.12);
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root.light {
+      --bg: #fafaf9;
+      --bg-elevated: #f5f5f4;
+      --bg-card: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --border-hover: rgba(0,0,0,0.15);
+      --text: #1c1917;
+      --text-secondary: #78716c;
+      --text-muted: #a8a29e;
+      --accent: #44403c;
+      --accent-dim: rgba(68,64,60,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; transition: background 0.3s ease, color 0.3s ease; }
+    ::selection { background: var(--accent-dim); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Nav */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; display: flex; align-items: center; justify-content: flex-end; padding: 0 48px; background: rgba(12,12,15,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .light .nav { background: rgba(250,250,249,0.8); }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.2s ease; position: relative; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.2s ease; }
+    .nav-links a:hover::after { width: 100%; }
+    .theme-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); transition: all 0.2s ease; }
+    .theme-btn:hover { transform: scale(1.1); color: var(--text); }
+
+    /* Hero */
+    .hero { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 120px 48px 80px; max-width: 1200px; margin: 0 auto; }
+    .hero-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 40px; width: fit-content; }
+    .hero-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; display: inline-block; }
+    .hero h1 { font-size: clamp(48px, 6vw, 80px); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; max-width: 900px; margin-bottom: 32px; }
+    .hero-desc { font-size: 18px; line-height: 1.7; color: var(--text-secondary); max-width: 560px; margin-bottom: 48px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; font-family: var(--sans); cursor: pointer; border: none; transition: all 0.16s ease; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); color: var(--bg); }
+    .btn-secondary { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--border-hover); color: var(--text); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* Section */
+    .section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 64px; }
+    .section-label { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .section-title { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    .section-desc { color: var(--text-secondary); font-size: 16px; line-height: 1.7; max-width: 600px; margin-top: 16px; }
+
+    /* About */
+    .about-intro { font-size: 20px; line-height: 1.7; max-width: 720px; margin-bottom: 64px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .about-block h3 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+    .about-block p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .about-block ul { list-style: none; }
+    .about-block ul li { color: var(--text-secondary); padding: 4px 0; font-size: 15px; position: relative; padding-left: 16px; }
+    .about-block ul li::before { content: ''; position: absolute; left: 0; top: 12px; width: 5px; height: 1px; background: var(--text-muted); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { font-family: var(--mono); font-size: 12px; padding: 6px 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); }
+    .value-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .value-tag { font-family: var(--mono); font-size: 12px; padding: 6px 12px; background: var(--accent-dim); border: 1px solid rgba(232,224,208,0.08); border-radius: 6px; color: var(--accent); }
+
+    /* Projects */
+    .projects-list { display: flex; flex-direction: column; gap: 24px; }
+    .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 40px; transition: border-color 0.2s ease; }
+    .project-card:hover { border-color: var(--border-hover); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+    .project-title { font-size: 24px; font-weight: 600; }
+    .project-status { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 4px; background: rgba(234,179,8,0.1); color: #eab308; white-space: nowrap; }
+    .project-desc { color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin-bottom: 16px; }
+    .project-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .metric { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; }
+    .metric-icon { color: var(--text-muted); flex-shrink: 0; }
+    .metric-value { font-size: 18px; font-weight: 600; }
+    .metric-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+    .project-highlights { list-style: none; margin-bottom: 20px; }
+    .project-highlights li { color: var(--text-secondary); padding: 3px 0; font-size: 14px; padding-left: 16px; position: relative; }
+    .project-highlights li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 1px; background: var(--text-muted); }
+    .project-tech { font-family: var(--mono); font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .project-tech span { position: relative; }
+    .project-tech span:not(:last-child)::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; }
+    .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--border); }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-period { font-family: var(--mono); font-size: 13px; color: var(--text-muted); padding-top: 2px; }
+    .timeline-content h4 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .timeline-content .company { font-size: 15px; color: var(--accent); margin-bottom: 12px; }
+    .timeline-content p { color: var(--text-secondary); line-height: 1.7; font-size: 15px; }
+    .timeline-achievements { list-style: none; margin-top: 12px; }
+    .timeline-achievements li { color: var(--text-secondary); font-size: 14px; padding: 3px 0; padding-left: 16px; position: relative; }
+    .timeline-achievements li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 1px; background: var(--text-muted); }
+    .timeline-badge { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 3px 10px; border-radius: 4px; background: rgba(234,179,8,0.1); color: #eab308; margin-top: 10px; }
+
+    /* Principles */
+    .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .principle h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+    .principle p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; }
+    .skill-group { background: var(--bg-card); padding: 32px; }
+    .skill-group-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 20px; }
+    .skill-group ul { list-style: none; }
+    .skill-group li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; color: var(--text-secondary); }
+    .skill-group li:first-child { color: var(--text); font-weight: 500; }
+    .skill-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* Contact */
+    .contact-grid { display: flex; gap: 48px; flex-wrap: wrap; }
+    .contact-item { display: flex; flex-direction: column; gap: 4px; transition: color 0.2s ease; }
+    .contact-item:hover .contact-value { color: var(--accent); }
+    .contact-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .contact-value { font-size: 16px; color: var(--text); transition: color 0.2s ease; }
+
+    /* Footer */
+    .footer { padding: 40px 48px; max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.2s ease; display: flex; align-items: center; gap: 6px; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Divider */
+    .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; height: 56px; }
+      .nav-links li:not(:last-child) { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .hero h1 { font-size: clamp(36px, 10vw, 56px); }
+      .section { padding: 80px 20px; }
+      .section-title { font-size: 28px; }
+      .about-grid, .principles-grid { grid-template-columns: 1fr; gap: 40px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .project-card { padding: 24px; }
+      .project-metrics { grid-template-columns: 1fr; }
+      .footer { padding: 24px 20px; flex-direction: column; gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <ul class="nav-links">
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#experience">Опыт</a></li>
+      <li><a href="#principles">Принципы</a></li>
+      <li><a href="#stack">Стек</a></li>
+      <li><a href="#contact">Контакты</a></li>
+      <li>
+        <button class="theme-btn" id="themeToggle" title="Переключить тему">
+          <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-status">Открыт к предложениям</div>
+    <h1>Евгений Смигунов<span style="color: var(--accent)">.</span></h1>
+    <p class="hero-desc">Fullstack разработчик с фокусом на продукт. Создаю приложения от архитектуры до интерфейса: бэкенд на Python и Go, фронтенд на React, мобильные приложения на Flutter. Два проекта довел до предпродакшена самостоятельно.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/LaN1T" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:e-smigunov@yandex.ru" class="btn btn-secondary">Написать на почту</a>
+      <a href="https://t.me/tolstash" target="_blank" rel="noopener" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+        Telegram
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="about">
+    <div class="section-header reveal">
+      <div class="section-label">001</div>
+      <h2 class="section-title">Обо мне</h2>
+    </div>
+    <p class="about-intro reveal reveal-delay-1">Не просто пишу код, а <strong style="color: var(--accent)">решаю проблемы пользователей через технологии</strong>. За два года самостоятельно выстроил процесс разработки от идеи до рабочего продукта: проектирую архитектуру, пишу бэкенд и фронтенд, настраиваю инфраструктуру и деплой. Верю, что хороший разработчик — это человек, который думает о продукте в первую очередь.</p>
+    <div class="about-grid">
+      <div class="about-block reveal">
+        <h3>Чем занимаюсь</h3>
+        <p>Работаю на стыке бэкенда, фронтенда и мобильной разработки. Пишу REST API и gRPC-сервисы на Python (FastAPI) и Go (Gin), собираю интерфейсы на React с TypeScript, создаю кроссплатформенные приложения на Flutter. Не боюсь брать полный цикл — от проектирования базы данных до настройки CI/CD и деплоя на VPS.</p>
+        <p>Особенно силен в архитектуре многоролевых систем: проектировал и реализовал приложение с тремя типами пользователей (клиент, администратор, исполнитель) с разными правами, интерфейсами и flows.</p>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Go</span><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Dart</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Redis</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="about-block reveal reveal-delay-1">
+        <h3>Почему я</h3>
+        <ul>
+          <li>Довожу проекты до конца — два продукта от идеи до предпродакшена</li>
+          <li>Умею работать в условиях ограничений — хакатон-победитель</li>
+          <li>Фулстек мышление — вижу продукт целиком, не только свой слой</li>
+          <li>Самостоятельный — проектирую, разрабатываю, деплою без команды</li>
+          <li>Фокус на результате, а не на технологиях ради технологий</li>
+        </ul>
+        <div class="value-list">
+          <span class="value-tag">Product-first</span><span class="value-tag">Full-cycle</span><span class="value-tag">Clean Code</span><span class="value-tag">Performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="projects">
+    <div class="section-header reveal">
+      <div class="section-label">002</div>
+      <h2 class="section-title">Проекты</h2>
+      <p class="section-desc">Продукты, которые я создал и довел до рабочего состояния. Каждый — полный цикл от концепции до кода.</p>
+    </div>
+    <div class="projects-list">
+      <article class="project-card reveal">
+        <div class="project-header">
+          <h3 class="project-title">LanWash</h3>
+          <span class="project-status">Предпродакшн</span>
+        </div>
+        <p class="project-desc">Кроссплатформенное приложение для управления автомойкой. Полный цикл разработки: от идеи до рабочего приложения в App Store и Google Play.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+            <div><div class="metric-value">4</div><div class="metric-label">Платформы</div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><div class="metric-value">3</div><div class="metric-label">Роли</div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <div><div class="metric-value">1</div><div class="metric-label">Кодовая база</div></div>
+          </div>
+        </div>
+        <ul class="project-highlights">
+          <li>Три роли пользователей с разными интерфейсами: клиент (запись через визард), администратор (управление записями и каталогом), мойщик (назначенные задачи)</li>
+          <li>Система акций и избранного для клиентов</li>
+          <li>Push-уведомления о статусе записи</li>
+          <li>Журнал действий администратора</li>
+          <li>Одна кодовая база на Flutter для iOS, Android, Web и macOS</li>
+        </ul>
+        <div class="project-tech"><span>Flutter 3.x</span><span>Dart</span><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Provider</span><span>REST API</span></div>
+        <div class="hero-actions">
+          <a href="https://github.com/LaN1T/LanWash" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub
+          </a>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-header">
+          <h3 class="project-title">ResQ</h3>
+          <span class="project-status">Предпродакшн</span>
+        </div>
+        <p class="project-desc">Fullstack-разработка онлайн-маркетплейса для продажи дизайнерской одежды. Работаю в команде, беру на себя полный цикл фич — от проектирования API до реализации UI.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div><div class="metric-value">&lt;50ms</div><div class="metric-label">Время ответа</div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><div class="metric-value">2</div><div class="metric-label">Типа юзеров</div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+            <div><div class="metric-value">Fullstack</div><div class="metric-label">Архитектура</div></div>
+          </div>
+        </div>
+        <ul class="project-highlights">
+          <li>Каталог товаров с фильтрами и поиском</li>
+          <li>Корзина, оформление заказа, интеграция платежных систем</li>
+          <li>Личный кабинет продавца и покупателя</li>
+          <li>Система заказов, доставки и отслеживания</li>
+          <li>Real-time уведомления через WebSocket</li>
+          <li>Кэширование через Redis для производительности</li>
+        </ul>
+        <div class="project-tech"><span>React</span><span>TypeScript</span><span>Go</span><span>Gin</span><span>PostgreSQL</span><span>Redis</span><span>REST API</span><span>WebSocket</span></div>
+        <div class="hero-actions">
+          <span class="btn btn-secondary btn-sm" style="opacity:0.4;cursor:default;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Приватный репозиторий
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="experience">
+    <div class="section-header reveal">
+      <div class="section-label">003</div>
+      <h2 class="section-title">Опыт</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-period">2025 — сейчас</div>
+        <div class="timeline-content">
+          <h4>Fullstack разработчик</h4>
+          <div class="company">ResQ — маркетплейс дизайнерской одежды</div>
+          <p>Разработка платформы с нуля в команде из трёх человек. Отвечаю за архитектуру базы данных, проектирование и реализацию API, фронтенд-часть, интеграцию платежей и деплой.</p>
+          <ul class="timeline-achievements">
+            <li>Спроектировал схему PostgreSQL с учетом каталога, корзины, заказов и личных кабинетов</li>
+            <li>Реализовал REST API на Go/Gin с middleware авторизации и валидацией</li>
+            <li>Настроил кэширование через Redis, снизил время ответа на частых запросах</li>
+            <li>Интегрировал платежную систему и real-time уведомления</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-period">2024 — сейчас</div>
+        <div class="timeline-content">
+          <h4>Founder & Fullstack разработчик</h4>
+          <div class="company">LanWash — кроссплатформенное приложение для автомойки</div>
+          <p>Собственный продукт: от идеи до публикации в сторах. Полный стек разработки и архитектурных решений.</p>
+          <ul class="timeline-achievements">
+            <li>Спроектировал и реализовал трёхролевую систему с разными flows для каждой роли</li>
+            <li>Разработал бэкенд на Python/FastAPI с async SQLite через aiosqlite</li>
+            <li>Создал кроссплатформенное приложение на Flutter: iOS, Android, Web, macOS из одной кодовой базы</li>
+            <li>Настроил CI/CD, деплой и процесс публикации</li>
+            <li>Прошел ревью App Store и Google Play, приложение в предпродакшне</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-period">2025</div>
+        <div class="timeline-content">
+          <h4>Призёр хакатона</h4>
+          <div class="company">БЕЗУМhack</div>
+          <p>Участие в хакатоне с командой. Разработка решения в сжатые сроки, работа под давлением дедлайна, презентация проекта жюри.</p>
+          <span class="timeline-badge">Призёр</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="principles">
+    <div class="section-header reveal">
+      <div class="section-label">004</div>
+      <h2 class="section-title">Как работаю</h2>
+    </div>
+    <div class="principles-grid">
+      <div class="principle reveal">
+        <h3>Сначала продукт</h3>
+        <p>Не начинаю с выбора технологий. Сначала понимаю проблему пользователя, затем подбираю инструменты под задачу. Простое решение правильной проблемы лучше сложного решения несуществующей.</p>
+      </div>
+      <div class="principle reveal reveal-delay-1">
+        <h3>Полный цикл</h3>
+        <p>Не ограничиваюсь одним слоем. Могу спроектировать базу данных, написать API, собрать интерфейс и настроить деплой. Это дает целостное понимание продукта и позволяет двигаться быстро.</p>
+      </div>
+      <div class="principle reveal reveal-delay-2">
+        <h3>Чистота и скорость</h3>
+        <p>Пишу код, который легко читать и поддерживать. Слежу за производительностью: async-операции, кэширование, оптимизация запросов. Не добавляю сложности без причины.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="stack">
+    <div class="section-header reveal">
+      <div class="section-label">005</div>
+      <h2 class="section-title">Стек</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Backend</div>
+        <ul>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14c0-2 1.5-3 4-3s4 1 4 3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg>Python / FastAPI</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m7.48 7.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m7.48-7.48 2.83-2.83"/></svg>Go / Gin</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>REST API / gRPC</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Async / Concurrent</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-label">Frontend</div>
+        <ul>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>React / TypeScript</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 12 7 17"/><path d="M17 7l-5 5"/></svg>Flutter / Dart</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 3l1.5 16L12 22l6.5-3L20 3H4z"/><path d="M8 8h8M8 12h8"/></svg>HTML / CSS / Tailwind</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/><path d="M8 6h8"/></svg>Responsive / Adaptive</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-label">Данные</div>
+        <ul>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 11v6c0 1.66 4 3 9 3s9-1.34 9-3v-6"/></svg>PostgreSQL</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 3v18h16V3"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>SQLite</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Redis</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m7.48 7.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m7.48-7.48 2.83-2.83"/></svg>Миграции / Оптимизация</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal reveal-delay-3">
+        <div class="skill-group-label">Инфраструктура</div>
+        <ul>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>Docker</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Git / GitHub</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 2v4m10 6h-4"/><path d="M12 22a10 10 0 0 1-10-10"/><path d="M12 22v-4M2 12h4"/></svg>CI / CD</li>
+          <li><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h2v4H6zm5 0h2v4h-2zm5 0h2v4h-2z"/></svg>Linux / VPS / Nginx</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="contact" style="padding-bottom: 60px;">
+    <div class="section-header reveal">
+      <div class="section-label">006</div>
+      <h2 class="section-title">Контакты</h2>
+      <p class="section-desc">Открыт к full-time предложениям, фриланс-проектам и интересным продуктовым идеям. Если у вас есть задача, которую нужно довести до результата — напишите.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <a href="mailto:e-smigunov@yandex.ru" class="contact-item">
+        <span class="contact-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</span>
+        <span class="contact-value">e-smigunov@yandex.ru</span>
+      </a>
+      <a href="https://t.me/tolstash" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg> Telegram</span>
+        <span class="contact-value">@tolstash</span>
+      </a>
+      <a href="https://github.com/LaN1T" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</span>
+        <span class="contact-value">github.com/LaN1T</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-copy">Евгений Смигунов — 2026</div>
+    <div class="footer-links">
+      <a href="https://github.com/LaN1T" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+      <a href="https://t.me/tolstash" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+        Telegram
+      </a>
+      <a href="mailto:e-smigunov@yandex.ru">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    (function() {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const moonIcon = document.getElementById('moonIcon');
+      const sunIcon = document.getElementById('sunIcon');
+
+      function setTheme(theme) {
+        if (theme === 'light') {
+          root.classList.add('light');
+          moonIcon.style.display = 'none';
+          sunIcon.style.display = 'block';
+        } else {
+          root.classList.remove('light');
+          moonIcon.style.display = 'block';
+          sunIcon.style.display = 'none';
+        }
+        localStorage.setItem('theme', theme);
+      }
+
+      const saved = localStorage.getItem('theme');
+      if (saved) {
+        setTheme(saved);
+      } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        setTheme('light');
+      }
+
+      toggle.addEventListener('click', function() {
+        setTheme(root.classList.contains('light') ? 'dark' : 'light');
+      });
+    })();
+
+    // Scroll reveal
+    (function() {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '-50px' });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
